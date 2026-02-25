@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/battle-bot.schema.json",
+  "title": "BattleBot",
+  "type": "object",
+  "required": ["version", "name", "chassis", "weapon", "features", "actions", "reactions", "strategy"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.0$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "chassis": {
+      "type": "object",
+      "required": ["weight_class", "armor", "mobility"],
+      "additionalProperties": false,
+      "properties": {
+        "weight_class": {
+          "type": "string",
+          "enum": ["light", "middle", "heavy"]
+        },
+        "armor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "mobility": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "weapon": {
+      "type": "object",
+      "required": ["type", "power", "reach"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["spinner", "hammer", "flipper", "saw", "wedge", "drum"]
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "reach": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string"}
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "energy_cost": {"type": "integer", "minimum": 0, "maximum": 10},
+          "effect": {"type": "string"}
+        }
+      }
+    },
+    "reactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "trigger": {"type": "string"},
+          "effect": {"type": "string"}
+        }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["aggression", "control", "risk"],
+      "additionalProperties": false,
+      "properties": {
+        "aggression": {"type": "integer", "minimum": 1, "maximum": 10},
+        "control": {"type": "integer", "minimum": 1, "maximum": 10},
+        "risk": {"type": "integer", "minimum": 1, "maximum": 10}
+      }
+    }
+  }
+}
+

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "name": "IronHammer",
+  "chassis": {
+    "weight_class": "middle",
+    "armor": 7,
+    "mobility": 5
+  },
+  "weapon": {
+    "type": "hammer",
+    "power": 7,
+    "reach": 5
+  },
+  "features": [
+    {"name": "reinforced_top"}
+  ],
+  "actions": [
+    {"name": "overhead_strike", "energy_cost": 3, "effect": "stun"}
+  ],
+  "reactions": [
+    {"name": "counter_hit", "trigger": "after_hit", "effect": "light_damage"},
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+  ],
+  "strategy": {
+    "aggression": 6,
+    "control": 7,
+    "risk": 5
+  }
+}
+

@@ -1,0 +1,2 @@
+[console_scripts]
+battle-bot = battle_bot.cli:main

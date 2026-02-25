@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "name": "SteelWedge",
+  "chassis": {
+    "weight_class": "middle",
+    "armor": 8,
+    "mobility": 6
+  },
+  "weapon": {
+    "type": "wedge",
+    "power": 4,
+    "reach": 7
+  },
+  "features": [
+    {"name": "low_profile"},
+    {"name": "front_wedge"}
+  ],
+  "actions": [
+    {"name": "push", "energy_cost": 1, "effect": "control"}
+  ],
+  "reactions": [
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+  ],
+  "strategy": {
+    "aggression": 5,
+    "control": 8,
+    "risk": 4
+  }
+}
+

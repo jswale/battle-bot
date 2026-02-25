@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "name": "StormSpinner",
+  "chassis": {
+    "weight_class": "middle",
+    "armor": 6,
+    "mobility": 7
+  },
+  "weapon": {
+    "type": "spinner",
+    "power": 8,
+    "reach": 6
+  },
+  "features": [
+    {"name": "self_righting"},
+    {"name": "gyro_stabilizer"}
+  ],
+  "actions": [
+    {"name": "spin_up", "energy_cost": 2, "effect": "increase_weapon_power"},
+    {"name": "rush", "energy_cost": 1, "effect": "close_distance"}
+  ],
+  "reactions": [
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+  ],
+  "strategy": {
+    "aggression": 8,
+    "control": 6,
+    "risk": 6
+  }
+}
+
