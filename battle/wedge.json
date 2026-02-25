@@ -12,14 +12,17 @@
     "reach": 7
   },
   "features": [
-    {"name": "low_profile"},
-    {"name": "front_wedge"}
+    {"name": "low_profile", "description": "Hard to get under"},
+    {"name": "front_wedge", "description": "Optimized for control"},
+    {"name": "side_skirts"}
   ],
   "actions": [
-    {"name": "push", "energy_cost": 1, "effect": "control"}
+    {"name": "push", "energy_cost": 1, "effect": "control"},
+    {"name": "pin", "energy_cost": 2, "effect": "corner_trap"}
   ],
   "reactions": [
-    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"},
+    {"name": "angle_off", "trigger": "weapon_spinup", "effect": "avoid_headon"}
   ],
   "strategy": {
     "aggression": 5,
@@ -27,4 +30,3 @@
     "risk": 4
   }
 }
-

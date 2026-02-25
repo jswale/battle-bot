@@ -12,15 +12,18 @@
     "reach": 6
   },
   "features": [
-    {"name": "self_righting"},
-    {"name": "gyro_stabilizer"}
+    {"name": "self_righting", "description": "Auto flip recovery"},
+    {"name": "gyro_stabilizer", "description": "Keeps disc stable at high RPM"},
+    {"name": "shock_mounts"}
   ],
   "actions": [
     {"name": "spin_up", "energy_cost": 2, "effect": "increase_weapon_power"},
-    {"name": "rush", "energy_cost": 1, "effect": "close_distance"}
+    {"name": "rush", "energy_cost": 1, "effect": "close_distance"},
+    {"name": "feint", "energy_cost": 1, "effect": "bait_mistake"}
   ],
   "reactions": [
-    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"},
+    {"name": "evasive_burst", "trigger": "after_miss", "effect": "reposition"}
   ],
   "strategy": {
     "aggression": 8,
@@ -28,4 +31,3 @@
     "risk": 6
   }
 }
-

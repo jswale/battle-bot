@@ -45,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-score-ratio", type=float, default=1.3, help="Max allowed score ratio")
     parser.add_argument("--auto-balance", action="store_true", help="Normalize scores if out of range")
     parser.add_argument("--tournament", action="store_true", help="Run round-robin tournament")
+    parser.add_argument("--verbose", action="store_true", help="Print detailed per-tick match log")
     return parser.parse_args()
 
 
@@ -75,10 +76,14 @@ def main() -> None:
     if len(bots) < 2:
         raise SystemExit("Need at least two bots to fight")
 
-    result = simulate_fight(bots[0], bots[1], modifiers, rounds=3, ticks_per_round=10)
+    result = simulate_fight(bots[0], bots[1], modifiers, rounds=3, ticks_per_round=10, verbose=args.verbose)
     print(f"{bots[0].name} vs {bots[1].name}")
     for line in result.summary:
         print(line)
+    if args.verbose and result.events:
+        print("Match log:")
+        for line in result.events:
+            print(line)
     print("Judge scores:")
     for name, scores in result.judge_scores.items():
         total = sum(scores.values())

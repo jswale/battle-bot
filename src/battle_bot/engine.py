@@ -20,6 +20,7 @@ class FightResult:
     rounds: int
     summary: List[str]
     judge_scores: Dict[str, Dict[str, float]]
+    events: List[str]
 
 
 def initial_health(bot: BotSpec) -> float:
@@ -53,10 +54,12 @@ def simulate_fight(
     score_modifiers: Dict[str, float],
     rounds: int,
     ticks_per_round: int,
+    verbose: bool = False,
 ) -> FightResult:
     state_a = BotState(bot=bot_a, health=initial_health(bot_a), energy=initial_energy(bot_a))
     state_b = BotState(bot=bot_b, health=initial_health(bot_b), energy=initial_energy(bot_b))
     summary: List[str] = []
+    events: List[str] = []
     a_dealt = 0.0
     b_dealt = 0.0
     a_control = 0
@@ -66,7 +69,9 @@ def simulate_fight(
 
     for round_index in range(1, rounds + 1):
         summary.append(f"Round {round_index}")
-        for _ in range(ticks_per_round):
+        if verbose:
+            events.append(f"Round {round_index} start")
+        for tick in range(1, ticks_per_round + 1):
             a_initiative = state_a.bot.chassis.mobility + state_a.bot.strategy.control
             b_initiative = state_b.bot.chassis.mobility + state_b.bot.strategy.control
             if a_initiative >= b_initiative:
@@ -75,14 +80,26 @@ def simulate_fight(
                 a_dealt += damage
                 a_control += 1
                 a_aggression += 1
+                if verbose:
+                    events.append(
+                        f"  T{tick}: {state_a.bot.name} hits {state_b.bot.name} "
+                        f"for {damage:.1f} (hp {state_b.health:.1f})"
+                    )
             else:
                 damage = damage_roll(state_b, state_a) * score_modifiers.get(state_b.bot.name, 1.0)
                 state_a.health -= damage
                 b_dealt += damage
                 b_control += 1
                 b_aggression += 1
+                if verbose:
+                    events.append(
+                        f"  T{tick}: {state_b.bot.name} hits {state_a.bot.name} "
+                        f"for {damage:.1f} (hp {state_a.health:.1f})"
+                    )
 
             if state_a.health <= 0 or state_b.health <= 0:
+                if verbose:
+                    events.append("  KO detected")
                 break
 
         summary.append(
@@ -111,7 +128,13 @@ def simulate_fight(
         elif total_b > total_a:
             winner = bot_b.name
 
-    return FightResult(winner=winner, rounds=rounds, summary=summary, judge_scores=judge_scores)
+    return FightResult(
+        winner=winner,
+        rounds=rounds,
+        summary=summary,
+        judge_scores=judge_scores,
+        events=events,
+    )
 
 
 def tournament(bots: List[BotSpec], modifiers: Dict[str, float]) -> List[Tuple[str, str, FightResult]]:

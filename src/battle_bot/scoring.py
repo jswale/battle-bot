@@ -18,16 +18,34 @@ class ScoreBreakdown:
         return self.base + self.features + self.actions + self.reactions
 
 
-FEATURE_WEIGHT = 2.0
-ACTION_WEIGHT = 1.5
-REACTION_WEIGHT = 1.5
+FEATURE_WEIGHT = 1.6
+FEATURE_DETAIL_BONUS = 0.5
+ACTION_WEIGHT = 1.2
+ACTION_ENERGY_WEIGHT = 0.25
+ACTION_EFFECT_WEIGHT = 0.6
+REACTION_WEIGHT = 1.0
+REACTION_TRIGGER_WEIGHT = 0.6
+REACTION_EFFECT_WEIGHT = 0.4
 
 
 def score_bot(bot: BotSpec) -> ScoreBreakdown:
     base = bot.chassis.armor + bot.chassis.mobility + bot.weapon.power + bot.weapon.reach
-    features = len(bot.features) * FEATURE_WEIGHT
-    actions = len(bot.actions) * ACTION_WEIGHT
-    reactions = len(bot.reactions) * REACTION_WEIGHT
+    feature_details = sum(1 for feature in bot.features if feature.get("description"))
+    features = len(bot.features) * FEATURE_WEIGHT + feature_details * FEATURE_DETAIL_BONUS
+    action_energy = sum(action.get("energy_cost", 0) for action in bot.actions)
+    action_effects = {action.get("effect") for action in bot.actions if action.get("effect")}
+    actions = (
+        len(bot.actions) * ACTION_WEIGHT
+        + action_energy * ACTION_ENERGY_WEIGHT
+        + len(action_effects) * ACTION_EFFECT_WEIGHT
+    )
+    reaction_triggers = {reaction.get("trigger") for reaction in bot.reactions if reaction.get("trigger")}
+    reaction_effects = {reaction.get("effect") for reaction in bot.reactions if reaction.get("effect")}
+    reactions = (
+        len(bot.reactions) * REACTION_WEIGHT
+        + len(reaction_triggers) * REACTION_TRIGGER_WEIGHT
+        + len(reaction_effects) * REACTION_EFFECT_WEIGHT
+    )
     return ScoreBreakdown(base=base, features=features, actions=actions, reactions=reactions)
 
 
@@ -63,4 +81,3 @@ def normalize_scores(scores: Dict[str, ScoreBreakdown]) -> Dict[str, float]:
         return {}
     avg = sum(totals.values()) / len(totals)
     return {name: (avg / total) if total > 0 else 1.0 for name, total in totals.items()}
-

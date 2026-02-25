@@ -12,14 +12,17 @@
     "reach": 5
   },
   "features": [
-    {"name": "reinforced_top"}
+    {"name": "reinforced_top", "description": "Extra armor against overhead hits"},
+    {"name": "telescoping_arm", "description": "Extends hammer reach"}
   ],
   "actions": [
-    {"name": "overhead_strike", "energy_cost": 3, "effect": "stun"}
+    {"name": "overhead_strike", "energy_cost": 3, "effect": "stun"},
+    {"name": "aimed_blow", "energy_cost": 2, "effect": "precision_damage"}
   ],
   "reactions": [
     {"name": "counter_hit", "trigger": "after_hit", "effect": "light_damage"},
-    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"}
+    {"name": "brace", "trigger": "incoming_hit", "effect": "reduce_damage"},
+    {"name": "recenter", "trigger": "off_balance", "effect": "stabilize"}
   ],
   "strategy": {
     "aggression": 6,
@@ -27,4 +30,3 @@
     "risk": 5
   }
 }
-
