@@ -7,7 +7,7 @@ from typing import Dict, List
 
 from jsonschema import Draft202012Validator
 
-from battle_bot.engine import simulate_fight, tournament
+from battle_bot.engine import simulate_fight, simulate_ffa, tournament
 from battle_bot.scoring import check_score_range, normalize_scores, score_table
 from battle_bot.spec import BotSpec, parse_bot_spec
 
@@ -45,6 +45,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-score-ratio", type=float, default=1.3, help="Max allowed score ratio")
     parser.add_argument("--auto-balance", action="store_true", help="Normalize scores if out of range")
     parser.add_argument("--tournament", action="store_true", help="Run round-robin tournament")
+    parser.add_argument("--duel", action="store_true", help="Run a two-bot duel using the first two bots")
     parser.add_argument("--verbose", action="store_true", help="Print detailed per-tick match log")
     return parser.parse_args()
 
@@ -76,8 +77,14 @@ def main() -> None:
     if len(bots) < 2:
         raise SystemExit("Need at least two bots to fight")
 
-    result = simulate_fight(bots[0], bots[1], modifiers, rounds=3, ticks_per_round=10, verbose=args.verbose)
-    print(f"{bots[0].name} vs {bots[1].name}")
+    if args.duel:
+        result = simulate_fight(bots[0], bots[1], modifiers, rounds=3, ticks_per_round=10, verbose=args.verbose)
+        print(f"{bots[0].name} vs {bots[1].name}")
+    else:
+        result = simulate_ffa(bots, modifiers, rounds=3, ticks_per_round=10, verbose=args.verbose)
+        print("Free-for-all:")
+        print(", ".join(bot.name for bot in bots))
+
     for line in result.summary:
         print(line)
     if args.verbose and result.events:
@@ -87,7 +94,10 @@ def main() -> None:
     print("Judge scores:")
     for name, scores in result.judge_scores.items():
         total = sum(scores.values())
-        print(f"- {name}: damage={scores['damage']:.1f} control={scores['control']:.1f} aggression={scores['aggression']:.1f} total={total:.1f}")
+        print(
+            f"- {name}: damage={scores['damage']:.1f} control={scores['control']:.1f} "
+            f"aggression={scores['aggression']:.1f} total={total:.1f}"
+        )
     print(f"Winner: {result.winner}")
 
 

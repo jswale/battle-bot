@@ -14,6 +14,26 @@ pip install -e .
 python -m battle_bot.cli --bots ./battle --seed 42
 ```
 
+## 2D renderer
+
+Render a single match in a simple 2D arena view:
+
+```sh
+python -m battle_bot.render_cli --bots ./battle --auto-balance
+```
+
+Matplotlib renderer (no Tk dependency):
+
+```sh
+python -m battle_bot.render_mpl_cli --bots ./battle --auto-balance
+```
+
+Headless trace (no window):
+
+```sh
+python -m battle_bot.render_mpl_cli --bots ./battle --auto-balance --headless
+```
+
 ## Bot JSON spec
 
 See `schemas/bot.schema.json` for the JSON Schema and `battle/*.json` for examples.
@@ -33,4 +53,3 @@ python -m battle_bot.cli --help
 
 - The simulator is deterministic with a seed.
 - Extend `battle_bot/scoring.py` and `battle_bot/engine.py` to add new actions.
-
